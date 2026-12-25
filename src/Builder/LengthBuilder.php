@@ -15,19 +15,13 @@ use function is_string;
  * Builds SQL `LEN()` function expressions for {@see Length} objects.
  *
  * @implements ExpressionBuilderInterface<Length>
+ *
+ * @phpstan-import-type ParamsType from \Yiisoft\Db\Connection\ConnectionInterface
  */
 final class LengthBuilder implements ExpressionBuilderInterface
 {
     public function __construct(private readonly QueryBuilderInterface $queryBuilder) {}
 
-    /**
-     * Builds a SQL `LEN()` function expression from the given {@see Length} object.
-     *
-     * @param Length $expression The expression to build.
-     * @param array $params The parameters to be bound to the query.
-     *
-     * @return string The SQL `LEN()` function expression.
-     */
     public function build(ExpressionInterface $expression, array &$params = []): string
     {
         return 'LEN(' . $this->buildOperand($expression->operand, $params) . ')';
@@ -35,6 +29,8 @@ final class LengthBuilder implements ExpressionBuilderInterface
 
     /**
      * Builds an operand expression.
+     *
+     * @param ParamsType $params
      */
     private function buildOperand(mixed $operand, array &$params): string
     {

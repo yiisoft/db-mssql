@@ -17,14 +17,6 @@ use function implode;
  */
 final class GreatestBuilder extends MultiOperandFunctionBuilder
 {
-    /**
-     * Builds a SQL `GREATEST()` function expression from the given {@see Greatest} object.
-     *
-     * @param Greatest $expression The expression to build.
-     * @param array $params The parameters to bind.
-     *
-     * @return string The SQL `GREATEST()` function expression.
-     */
     protected function buildFromExpression(MultiOperandFunction $expression, array &$params): string
     {
         $serverVersion = $this->queryBuilder->getServerInfo()->getVersion();

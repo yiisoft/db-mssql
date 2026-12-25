@@ -99,10 +99,8 @@ final class DDLQueryBuilder extends AbstractDDLQueryBuilder
     {
         $enable = $check ? 'CHECK' : 'NOCHECK';
 
-        /** @psalm-var Schema $schemaInstance */
         $schemaInstance = $this->schema;
         $defaultSchema = $schema ?: $schemaInstance->getDefaultSchema();
-        /** @psalm-var string[] $tableNames */
         $tableNames = $schemaInstance->getTableSchema($table)
              ? [$table] : $schemaInstance->getTableNames($defaultSchema);
         $viewNames = $schemaInstance->getViewNames($defaultSchema);

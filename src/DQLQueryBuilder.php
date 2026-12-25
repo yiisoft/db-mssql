@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Yiisoft\Db\Mssql;
 
 use Yiisoft\Db\Exception\Exception;
-use InvalidArgumentException;
 use Yiisoft\Db\Expression\ExpressionInterface;
 use Yiisoft\Db\Expression\Function\ArrayMerge;
 use Yiisoft\Db\Expression\Function\Greatest;
@@ -33,6 +32,8 @@ use function preg_match;
 
 /**
  * Implements a DQL (Data Query Language) SQL statements for MSSQL Server.
+ *
+ * @phpstan-import-type ParamsType from \Yiisoft\Db\Connection\ConnectionInterface
  */
 final class DQLQueryBuilder extends AbstractDQLQueryBuilder
 {
@@ -92,14 +93,13 @@ final class DQLQueryBuilder extends AbstractDQLQueryBuilder
      * Builds the `ORDER BY`/`LIMIT`/`OFFSET` clauses for SQL SERVER 2012 or newer.
      *
      * @param string $sql The existing SQL (without `ORDER BY`/`LIMIT`/`OFFSET`).
-     * @param array $orderBy The order by columns. See {@see Query::orderBy} for more details on how to specify
-     * this parameter.
+     * @param mixed[] $orderBy The order by columns. See {@see Query::orderBy}
+     * for more details on how to specify this parameter.
      * @param ExpressionInterface|int|null $limit The limit number. See {@see Query::limit} for more details.
      * @param ExpressionInterface|int|null $offset The offset number. See {@see Query::offset} for more details.
-     * @param array $params The binding parameters to populate.
+     * @param ParamsType $params The binding parameters to populate.
      *
      * @throws Exception
-     * @throws InvalidArgumentException
      *
      * @return string The SQL completed with `ORDER BY`/`LIMIT`/`OFFSET` (if any).
      */
@@ -139,7 +139,7 @@ final class DQLQueryBuilder extends AbstractDQLQueryBuilder
     /**
      * Extracts table alias if there is one or returns `false`.
      *
-     * @psalm-return string[]|bool
+     * @return string[]|bool
      */
     protected function extractAlias(string $table): array|bool
     {

@@ -101,7 +101,6 @@ final class ColumnDefinitionBuilder extends AbstractColumnDefinitionBuilder
     {
         $size = $column->getSize();
 
-        /** @psalm-suppress DocblockTypeContradiction */
         $dbType = $column->getDbType() ?? match ($column->getType()) {
             ColumnType::BOOLEAN => 'bit',
             ColumnType::BIT => match (true) {

@@ -58,7 +58,7 @@ final class InBuilder extends \Yiisoft\Db\QueryBuilder\Condition\Builder\InBuild
     ): string {
         $quotedColumns = [];
 
-        /** @psalm-var string[] $columns */
+        /** @var array<string|ExpressionInterface> $columns */
         foreach ($columns as $i => $column) {
             if ($column instanceof ExpressionInterface) {
                 $quotedColumns[$i] = $columns[$i] = $this->queryBuilder->buildExpression($column);
@@ -71,7 +71,7 @@ final class InBuilder extends \Yiisoft\Db\QueryBuilder\Condition\Builder\InBuild
 
         $vss = [];
 
-        /** @psalm-var string[][] $values */
+        /** @var string[][] $values */
         foreach ($values as $value) {
             $vs = [];
             foreach ($columns as $i => $column) {

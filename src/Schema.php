@@ -25,7 +25,7 @@ use function is_string;
 /**
  * Implements the MSSQL Server specific schema, supporting MSSQL Server 2017 and above.
  *
- * @psalm-type ColumnArray = array{
+ * @phpstan-type ColumnArray = array{
  *   check: string|null,
  *   collation_name: string|null,
  *   column_name: string,
@@ -41,9 +41,9 @@ use function is_string;
  *   schema: string|null,
  *   table: string
  * }
- * @psalm-type ConstraintArray = array<
+ * @phpstan-type ConstraintArray = array<
  *   array-key,
- *   array {
+ *   array{
  *     name: string,
  *     column_name: string,
  *     type: string,
@@ -147,7 +147,7 @@ final class Schema extends AbstractPdoSchema
     }
 
     /**
-     * @psalm-param array{
+     * @param array{
      *     flags: int,
      *     "sqlsrv:decl_type": string,
      *     native_type: string,
@@ -157,8 +157,6 @@ final class Schema extends AbstractPdoSchema
      *     len: int,
      *     precision: int,
      * } $metadata
-     *
-     * @psalm-suppress MoreSpecificImplementedParamType
      */
     protected function loadResultColumn(array $metadata): ?ColumnInterface
     {
@@ -199,7 +197,6 @@ final class Schema extends AbstractPdoSchema
 
     protected function loadTableSchema(string $name): ?TableSchemaInterface
     {
-        /** @psalm-suppress MixedArgument */
         $table = new TableSchema(...$this->db->getQuoter()->getTableNameParts($name));
 
         if ($this->findColumns($table)) {
@@ -236,14 +233,14 @@ final class Schema extends AbstractPdoSchema
 
         $indexes = $this->db->createCommand($sql, [':fullName' => $tableName])->queryAll();
 
-        /** @psalm-var list<array<string,mixed>> $indexes */
+        /** @var list<array<string,mixed>> $indexes */
         $indexes = array_map(array_change_key_case(...), $indexes);
         $indexes = DbArrayHelper::arrange($indexes, ['name']);
 
         $result = [];
 
         /**
-         * @psalm-var array<
+         * @var array<
          *   string,
          *   list<array{name: string, column_name: string, is_unique: string, is_primary_key: string}>
          * > $indexes
@@ -337,13 +334,12 @@ final class Schema extends AbstractPdoSchema
         }
 
         $primaryKey = $this->getTablePrimaryKey($table->getFullName(), true);
-        /** @psalm-suppress MixedArgumentTypeCoercion */
         $primaryKeys = array_fill_keys((array) $primaryKey?->columnNames, true);
 
         foreach ($columns as $info) {
             $info = array_change_key_case($info);
 
-            /** @psalm-var ColumnArray $info */
+            /** @var ColumnArray $info */
             $info['primaryKey'] = isset($primaryKeys[$info['column_name']]);
             $info['schema'] = $schemaName;
             $info['table'] = $tableName;
@@ -380,7 +376,7 @@ final class Schema extends AbstractPdoSchema
     /**
      * Loads the column information into a {@see ColumnInterface} object.
      *
-     * @psalm-param ColumnArray $info The column information.
+     * @param ColumnArray $info The column information.
      */
     private function loadColumn(array $info): ColumnInterface
     {
@@ -459,8 +455,10 @@ final class Schema extends AbstractPdoSchema
 
         $constraints = $this->db->createCommand($sql, [':fullName' => $tableName])->queryAll();
 
-        /** @psalm-var list<array<string,mixed>> $constraints */
+        /** @var list<array<string,mixed>> $constraints */
         $constraints = array_map(array_change_key_case(...), $constraints);
+
+        /** @var array<'C'|'D'|'F', array<string, ConstraintArray>> $constraints */
         $constraints = DbArrayHelper::arrange($constraints, ['type', 'name']);
 
         $result = [
@@ -470,12 +468,8 @@ final class Schema extends AbstractPdoSchema
         ];
 
         foreach ($constraints as $type => $names) {
-            /**
-             * @var string $name
-             * @psalm-var ConstraintArray $constraint
-             */
+            /** @var string $name */
             foreach ($names as $name => $constraint) {
-                /** @psalm-suppress ArgumentTypeCoercion */
                 match ($type) {
                     'F' => $result[self::FOREIGN_KEYS][$name] = new ForeignKey(
                         $name,
@@ -483,8 +477,8 @@ final class Schema extends AbstractPdoSchema
                         $constraint[0]['foreign_table_schema'],
                         $constraint[0]['foreign_table_name'],
                         array_column($constraint, 'foreign_column_name'),
-                        str_replace('_', ' ', $constraint[0]['on_delete']),
-                        str_replace('_', ' ', $constraint[0]['on_update']),
+                        str_replace('_', ' ', $constraint[0]['on_delete']), // @phpstan-ignore argument.type
+                        str_replace('_', ' ', $constraint[0]['on_update']), // @phpstan-ignore argument.type
                     ),
                     'C' => $result[self::CHECKS][$name] = new Check(
                         $name,
@@ -508,7 +502,7 @@ final class Schema extends AbstractPdoSchema
     }
 
     /**
-     * @psalm-return list<string>|null
+     * @return list<string>|null
      */
     private function tryGetEnumValuesFromCheck(string $columnName, ?string $check): ?array
     {
