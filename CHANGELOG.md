@@ -2,6 +2,7 @@
 
 ## 2.0.1 under development
 
+- Chg #446: Replace Psalm with PHPStan (@vjik)
 - Enh #425: Explicitly import classes, functions, and constants in "use" section (@mspirkov)
 - Enh #426: Remove unnecessary files from Composer package (@mspirkov)
 - Enh #427: Add `ext-pdo_sqlsrv` to `require` section of `composer.json` (@Tigrov)

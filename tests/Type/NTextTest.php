@@ -12,8 +12,6 @@ use Yiisoft\Db\Tests\Support\IntegrationTestCase;
 /**
  * @group mssql
  *
- * @psalm-suppress PropertyNotSetInConstructor
- *
  * @link https://learn.microsoft.com/en-us/sql/t-sql/data-types/ntext-text-and-image-transact-sql?view=sql-server-ver16
  */
 final class NTextTest extends IntegrationTestCase

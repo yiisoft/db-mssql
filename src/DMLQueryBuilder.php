@@ -4,10 +4,7 @@ declare(strict_types=1);
 
 namespace Yiisoft\Db\Mssql;
 
-use JsonException;
-use Yiisoft\Db\Exception\Exception;
 use InvalidArgumentException;
-use Yiisoft\Db\Exception\InvalidConfigException;
 use Yiisoft\Db\Exception\NotSupportedException;
 use Yiisoft\Db\Expression\ExpressionInterface;
 use Yiisoft\Db\Query\QueryInterface;
@@ -20,15 +17,11 @@ use function implode;
 
 /**
  * Implements a DML (Data Manipulation Language) SQL statements for MSSQL Server.
+ *
+ * @phpstan-import-type ParamsType from \Yiisoft\Db\Connection\ConnectionInterface
  */
 final class DMLQueryBuilder extends AbstractDMLQueryBuilder
 {
-    /**
-     * @throws Exception
-     * @throws InvalidArgumentException
-     * @throws InvalidConfigException
-     * @throws NotSupportedException
-     */
     public function insertReturningPks(string $table, array|QueryInterface $columns, array &$params = []): string
     {
         $primaryKeys = $this->schema->getTableSchema($table)?->getPrimaryKey() ?? [];
@@ -36,9 +29,6 @@ final class DMLQueryBuilder extends AbstractDMLQueryBuilder
         return $this->insertReturning($table, $columns, $primaryKeys, $params);
     }
 
-    /**
-     * @throws InvalidArgumentException
-     */
     public function resetSequence(string $table, int|string|null $value = null): string
     {
         $tableSchema = $this->schema->getTableSchema($table);
@@ -75,13 +65,6 @@ final class DMLQueryBuilder extends AbstractDMLQueryBuilder
         return parent::update($table, $columns, $condition, null, $params);
     }
 
-    /**
-     * @throws Exception
-     * @throws InvalidArgumentException
-     * @throws InvalidConfigException
-     * @throws JsonException
-     * @throws NotSupportedException
-     */
     public function upsert(
         string $table,
         array|QueryInterface $insertColumns,
@@ -125,7 +108,9 @@ final class DMLQueryBuilder extends AbstractDMLQueryBuilder
     }
 
     /**
-     * @param string[] $returnColumns
+     * @param mixed[]|QueryInterface $columns
+     * @param string[]|null $returnColumns
+     * @param ParamsType $params
      */
     private function insertReturning(
         string $table,
@@ -194,7 +179,9 @@ final class DMLQueryBuilder extends AbstractDMLQueryBuilder
     /**
      * Prepares SQL parts for an upsert query.
      *
-     * @psalm-param array<string, mixed>|QueryInterface $insertColumns
+     * @param array<string, mixed>|QueryInterface $insertColumns
+     * @param mixed[]|bool $updateColumns
+     * @param ParamsType $params
      *
      * @return string[] List of merge SQL, update SQL and insert SQL.
      */

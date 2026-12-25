@@ -18,6 +18,6 @@ final class Command extends AbstractPdoCommand
         SELECT [name] FROM [sys].[databases] WHERE [name] NOT IN ('master', 'tempdb', 'model', 'msdb')
         SQL;
 
-        return $this->setSql($sql)->queryColumn();
+        return $this->setSql($sql)->queryColumn(); // @phpstan-ignore return.type
     }
 }

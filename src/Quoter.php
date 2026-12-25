@@ -17,8 +17,7 @@ use function explode;
 final class Quoter extends BaseQuoter
 {
     /**
-     * @psalm-suppress ImplementedReturnTypeMismatch
-     * @psalm-return array{serverName?: string, catalogName?: string, schemaName?: string, name: string}
+     * @return array{serverName?: string, catalogName?: string, schemaName?: string, name: string}
      */
     public function getTableNameParts(string $name): array
     {

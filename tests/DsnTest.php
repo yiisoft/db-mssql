@@ -9,8 +9,6 @@ use Yiisoft\Db\Mssql\Dsn;
 
 /**
  * @group mssql
- *
- * @psalm-suppress PropertyNotSetInConstructor
  */
 final class DsnTest extends TestCase
 {

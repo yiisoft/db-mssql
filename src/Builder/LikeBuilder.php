@@ -14,8 +14,8 @@ use Yiisoft\Db\QueryBuilder\Condition\LikeCondition;
 final class LikeBuilder extends \Yiisoft\Db\QueryBuilder\Condition\Builder\LikeBuilder
 {
     /**
-     * @var array Map of chars to their replacements in `LIKE` conditions. By default, it's configured to escape
-     * `%`, `_`, `[` with `]`, `\\`.
+     * @var array<string, string> Map of chars to their replacements in `LIKE` conditions. By default, it's configured
+     * to escape `%`, `_`, `[` with `]`, `\\`.
      */
     protected array $escapingReplacements = [
         '%' => '[%]',
