@@ -1,11 +1,16 @@
 # MSSQL Server driver for Yii Database Change Log
 
-## 2.0.1 under development
+## 2.0.2 under development
+
+- no changes in this release.
+
+## 2.0.1 December 26, 2026
 
 - Chg #446: Replace Psalm with PHPStan (@vjik)
 - Enh #425: Explicitly import classes, functions, and constants in "use" section (@mspirkov)
 - Enh #426: Remove unnecessary files from Composer package (@mspirkov)
 - Enh #427: Add `ext-pdo_sqlsrv` to `require` section of `composer.json` (@Tigrov)
+- Enh #447: Add PHP 8.6 support (@vjik)
 
 ## 2.0.0 December 05, 2025
 
